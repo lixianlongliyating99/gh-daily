@@ -21,10 +21,14 @@ a:hover{color:var(--accent);border-color:var(--accent)}
 .kicker{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 h1{font-size:28px;line-height:1.32;margin:10px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:14px;margin:0}
-nav{margin:18px 0 0;font-size:13px;color:var(--muted)}
-nav a{margin-right:14px;border:0}
+nav{margin:16px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px}
+nav a{border:0}
 h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;
   margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.catbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.catbar a{font-size:13px;padding:4px 10px;background:var(--chip);border:0;border-radius:2px}
+.catbar a b{font-weight:600;font-family:ui-monospace,Menlo,monospace}
+.catbar a span{color:var(--muted);font-size:11px;margin-left:4px}
 .deep{margin-top:20px}
 .deep .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.1em}
 .deep h3{font-size:20px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;
@@ -34,13 +38,20 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;
 .sec{margin:0 0 12px}
 .sec b{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
 .sec p{margin:0}
+.tag{font-size:11px;padding:1px 7px;background:var(--chip);border-radius:2px;color:var(--muted);
+  border:0;display:inline-block;vertical-align:1px}
 ol.quick{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
-ol.quick li{counter-increment:q;padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
-ol.quick li::before{content:counter(q);font:600 12px/1.9 ui-monospace,Menlo,monospace;
-  color:var(--muted);flex:none;width:1.4em}
+ol.quick li{counter-increment:q;padding:11px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:1.4em 1fr auto;gap:0 10px;align-items:baseline}
+ol.quick li::before{content:counter(q);font:600 12px/1.9 ui-monospace,Menlo,monospace;color:var(--muted)}
 ol.quick .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
 ol.quick .st{font-size:12px;color:var(--muted);white-space:nowrap}
-ol.quick .d{font-size:14px;color:var(--muted);display:block;line-height:1.6}
+ol.quick .d{font-size:14px;color:var(--muted);display:block;line-height:1.6;grid-column:2/4}
+ul.list{list-style:none;padding:0;margin:14px 0 0}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+ul.list .st{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap}
+ul.list .d{display:block;font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px}
 ul.archive{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
 ul.archive li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 ul.archive .dt{font-family:ui-monospace,Menlo,monospace;color:var(--muted);flex:none}
@@ -61,10 +72,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
 <div class="kicker">本周特辑</div>
 <h1>这周新建的仓库，只有 6 个值得看</h1>
 <p class="sub">2026-11-24 — 2026-11-30</p>
-<nav><a href="index.html">首页</a><a href="weekly.html">本周特辑</a></nav>
+<nav><a href="../index.html">首页</a><a href="../c/skill.html">Skill 技能包</a><a href="../c/plugin.html">插件 &amp; MCP</a><a href="../c/workflow.html">工作流 &amp; 方法论</a><a href="../c/tool.html">工具 &amp; 应用</a><a href="../c/model.html">模型 &amp; 研究</a></nav>
 <div class="stats"><div class="stat"><b>2,657</b><span>个新仓库被扫过</span></div><div class="stat"><b>84%</b><span>刷星农场占比</span></div><div class="stat"><b>6</b><span>个留下并拆解</span></div></div>
 <article class="wk">
-  <div class="no">01</div>
+  <div class="no">01 · <a class="tag" href="../c/model.html">模型 &amp; 研究</a></div>
   <h3><a href="https://github.com/alesha-pro/llm.asm">alesha-pro/llm.asm</a></h3>
   <p class="meta"><span class="mono">★3,804</span> · Assembly ·
      MIT · 建于 2026-11-25</p>
@@ -74,7 +85,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
   <div class="sec"><b>适合谁</b><p>适合做系统编程、性能方向的人拆着看。不适合想拿它当推理服务的人——没有 API、没有批处理、没有多模型，它的价值在证明可行，不在好用。</p></div>
   <div class="sec"><b>我的判断</b><p>真正值得读的是构建方式：在没有 libc 的情况下怎么自己实现内存分配、怎么手写 AVX2 的矩阵乘法。数字上，CPU 上 0.6B 模型 126 token/s 是合理量级，不是魔法；“比 llama.cpp 快 18%–36%”属于作者自测，要拿你自己的机器复现才算数。</p></div>
 </article><article class="wk">
-  <div class="no">02</div>
+  <div class="no">02 · <a class="tag" href="../c/tool.html">工具 &amp; 应用</a></div>
   <h3><a href="https://github.com/fzakaria/tabc">fzakaria/tabc</a></h3>
   <p class="meta"><span class="mono">★328</span> · Go ·
      MIT · 建于 2026-11-25</p>
@@ -84,7 +95,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
   <div class="sec"><b>适合谁</b><p>适合做沙箱隔离、在 CI 里跑不可信代码、或者单纯想搞懂 WASM 内核怎么跑起来的人。不适合生产负载：一个标签页的性能和稳定性都不是为这个准备的。</p></div>
   <div class="sec"><b>我的判断</b><p>技术上最有意思的是借用浏览器做隔离：Chromium 的站点隔离大概是你机器上被攻击面打磨得最狠的沙箱之一，把容器塞进去等于白拿一层。代价也很清楚——启动慢，I/O 全部走虚拟文件系统。</p></div>
 </article><article class="wk">
-  <div class="no">03</div>
+  <div class="no">03 · <a class="tag" href="../c/tool.html">工具 &amp; 应用</a></div>
   <h3><a href="https://github.com/Root0ne/gguf-radar">Root0ne/gguf-radar</a></h3>
   <p class="meta"><span class="mono">★434</span> · Python ·
      MIT · 建于 2026-11-27</p>
@@ -94,7 +105,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
   <div class="sec"><b>适合谁</b><p>适合经常从 HF 拉别人转的 GGUF、或者自己在分发模型的人。不适合指望它替代沙箱——它是静态检查，查得出已知模式，查不出行为。</p></div>
   <div class="sec"><b>我的判断</b><p>方向对，而且会越来越必要，因为 GGUF 生态里二次转发的比例太高，信任链基本是断的。用法建议放在下载之后、加载之前，当预检用，别当下过检就安全的免责声明。</p></div>
 </article><article class="wk">
-  <div class="no">04</div>
+  <div class="no">04 · <a class="tag" href="../c/tool.html">工具 &amp; 应用</a></div>
   <h3><a href="https://github.com/linjiejim/ohmwork">linjiejim/ohmwork</a></h3>
   <p class="meta"><span class="mono">★893</span> · TypeScript ·
      MIT · 建于 2026-11-24</p>
@@ -104,7 +115,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
   <div class="sec"><b>适合谁</b><p>适合电子、嵌入式入门的人按章节自学。不适合要精确仿真的工程计算——它的数值是教学用的实时公式，不是 SPICE 模型。</p></div>
   <div class="sec"><b>我的判断</b><p>本期最容易被非技术用户转发的一个。做法比内容更值得抄：所有数值由组件里的公式实时算出，图上标的和算的是同一个值，所以不会出现图文对不上；课程也是一节一个可独立打开的页面，天然适合被搜索到。</p></div>
 </article><article class="wk">
-  <div class="no">05</div>
+  <div class="no">05 · <a class="tag" href="../c/tool.html">工具 &amp; 应用</a></div>
   <h3><a href="https://github.com/Chingyim/Clack-Clack">Chingyim/Clack-Clack</a></h3>
   <p class="meta"><span class="mono">★510</span> · Standard ML ·
      未声明 · 建于 2026-11-24</p>
@@ -114,7 +125,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
   <div class="sec"><b>适合谁</b><p>适合想给桌面加点活气的人。不适合在意资源占用、或者要录屏直播的人——它要全局键盘鼠标权限，能记录你的按键。</p></div>
   <div class="sec"><b>我的判断</b><p>工程上不难，难的是人设：三只猫有名字、有换班仪式、有对峙动画，这些细节比功能本身更值得学。也是国内开发者做小工具的一个模板——功能一句话能说清，剩下的全在包装。</p></div>
 </article><article class="wk">
-  <div class="no">06</div>
+  <div class="no">06 · <a class="tag" href="../c/skill.html">Skill 技能包</a></div>
   <h3><a href="https://github.com/forguse/ref-to-pptx-skill">forguse/ref-to-pptx-skill</a></h3>
   <p class="meta"><span class="mono">★354</span> · Python ·
      MIT · 建于 2026-11-28</p>

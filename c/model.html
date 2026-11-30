@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型 &amp; 研究 · GitHub 新仓日报</title>
+<meta name="description" content="模型 &amp; 研究 分类汇总">
+<style>
+:root{--bg:#fbfaf7;--ink:#17171a;--muted:#6e6e75;--line:#e0ddd4;--accent:#a3341f;--chip:#f0ede4}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--ink:#ececea;--muted:#9b9b9f;
+  --line:#2b2b2e;--accent:#e0795f;--chip:#1f1f22}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-feature-settings:"palt" 1}
+.wrap{max-width:712px;margin:0 auto;padding:36px 22px 80px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{color:var(--accent);border-color:var(--accent)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-size:28px;line-height:1.32;margin:10px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+nav{margin:16px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px}
+nav a{border:0}
+h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;
+  margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.catbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.catbar a{font-size:13px;padding:4px 10px;background:var(--chip);border:0;border-radius:2px}
+.catbar a b{font-weight:600;font-family:ui-monospace,Menlo,monospace}
+.catbar a span{color:var(--muted);font-size:11px;margin-left:4px}
+.deep{margin-top:20px}
+.deep .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.1em}
+.deep h3{font-size:20px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  letter-spacing:-.01em;word-break:break-all}
+.meta{font-size:13px;color:var(--muted);margin:0 0 14px}
+.hook{font-size:17px;line-height:1.7;margin:0 0 14px;padding-left:14px;border-left:2px solid var(--accent)}
+.sec{margin:0 0 12px}
+.sec b{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.sec p{margin:0}
+.tag{font-size:11px;padding:1px 7px;background:var(--chip);border-radius:2px;color:var(--muted);
+  border:0;display:inline-block;vertical-align:1px}
+ol.quick{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
+ol.quick li{counter-increment:q;padding:11px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:1.4em 1fr auto;gap:0 10px;align-items:baseline}
+ol.quick li::before{content:counter(q);font:600 12px/1.9 ui-monospace,Menlo,monospace;color:var(--muted)}
+ol.quick .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+ol.quick .st{font-size:12px;color:var(--muted);white-space:nowrap}
+ol.quick .d{font-size:14px;color:var(--muted);display:block;line-height:1.6;grid-column:2/4}
+ul.list{list-style:none;padding:0;margin:14px 0 0}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+ul.list .st{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap}
+ul.list .d{display:block;font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px}
+ul.archive{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+ul.archive li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+ul.archive .dt{font-family:ui-monospace,Menlo,monospace;color:var(--muted);flex:none}
+.wk{border-top:1px solid var(--line);padding-top:26px;margin-top:40px}
+.wk .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent)}
+.wk h3{font-size:18px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.stats{display:flex;margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;padding:12px 0 12px 12px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font:600 19px/1.2 ui-monospace,Menlo,monospace}
+.stat span{font-size:12px;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
+  font-size:12px;line-height:1.9;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">分区</div>
+<h1>模型 &amp; 研究</h1>
+<p class="sub">3 条，按日期倒序</p>
+<nav><a href="../index.html">首页</a><a href="../weekly.html">本周特辑</a><a href="../c/skill.html">Skill 技能包</a><a href="../c/plugin.html">插件 &amp; MCP</a><a href="../c/workflow.html">工作流 &amp; 方法论</a><a href="../c/tool.html">工具 &amp; 应用</a></nav>
+<ul class="list"><li><span class="name"><a href="https://github.com/alesha-pro/llm.asm">alesha-pro/llm.asm</a></span><span class="st">★3,812</span><span class="d">纯汇编把 Qwen3-0.6B 塞进 15KB 的静态 ELF，零 libc、零依赖。</span><a class="st" href="../daily/2026-11-30.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/alesha-pro/llm.asm">alesha-pro/llm.asm</a></span><span class="st">★3,804</span><span class="d">用纯汇编把 Qwen3-0.6B 塞进 15KB 的静态 ELF，零 libc、零依赖。</span><a class="st" href="../weekly.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/Robbyant/lingbot-map-v2">Robbyant/lingbot-map-v2</a></span><span class="st">★429</span><span class="d">LingBot-Map 2.0，几何流式基座模型。偏研究，离能直接上手还有距离。</span><a class="st" href="../daily/2026-11-30.html">2026-11-30</a></li></ul>
+<footer>数据来自 GitHub Search API。刷星农场按模板文案、owner 名规律、体积/星数比过滤，
+按 star 排序前 100 的当日新仓里约八成是这类。判断只代表作者观点，项目信息以仓库为准。</footer>
+</div>
+</body>
+</html>
