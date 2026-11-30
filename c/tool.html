@@ -3,77 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>工具 &amp; 应用 · GitHub 新仓日报</title>
+<title>工具 &amp; 应用 · 新仓日报</title>
 <meta name="description" content="工具 &amp; 应用 分类汇总">
 <style>
-:root{--bg:#fbfaf7;--ink:#17171a;--muted:#6e6e75;--line:#e0ddd4;--accent:#a3341f;--chip:#f0ede4}
-@media (prefers-color-scheme:dark){:root{--bg:#121214;--ink:#ececea;--muted:#9b9b9f;
-  --line:#2b2b2e;--accent:#e0795f;--chip:#1f1f22}}
+:root{
+  --paper:#f7f4ec; --ink:#1a1a17; --muted:#6b675d; --rule:#ddd6c6; --accent:#a63a2b;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#131311; --ink:#ece8dd; --muted:#948f83; --rule:#2b2a24; --accent:#d4674f}
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-  font-feature-settings:"palt" 1}
-.wrap{max-width:712px;margin:0 auto;padding:36px 22px 80px}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
-a:hover{color:var(--accent);border-color:var(--accent)}
-.kicker{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-h1{font-size:28px;line-height:1.32;margin:10px 0 6px;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:14px;margin:0}
-nav{margin:16px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px}
-nav a{border:0}
-h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;
-  margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
-.catbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.catbar a{font-size:13px;padding:4px 10px;background:var(--chip);border:0;border-radius:2px}
-.catbar a b{font-weight:600;font-family:ui-monospace,Menlo,monospace}
-.catbar a span{color:var(--muted);font-size:11px;margin-left:4px}
-.deep{margin-top:20px}
-.deep .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.1em}
-.deep h3{font-size:20px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;
-  letter-spacing:-.01em;word-break:break-all}
-.meta{font-size:13px;color:var(--muted);margin:0 0 14px}
-.hook{font-size:17px;line-height:1.7;margin:0 0 14px;padding-left:14px;border-left:2px solid var(--accent)}
-.sec{margin:0 0 12px}
-.sec b{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
-.sec p{margin:0}
-.tag{font-size:11px;padding:1px 7px;background:var(--chip);border-radius:2px;color:var(--muted);
-  border:0;display:inline-block;vertical-align:1px}
-ol.quick{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
-ol.quick li{counter-increment:q;padding:11px 0;border-bottom:1px solid var(--line);
-  display:grid;grid-template-columns:1.4em 1fr auto;gap:0 10px;align-items:baseline}
-ol.quick li::before{content:counter(q);font:600 12px/1.9 ui-monospace,Menlo,monospace;color:var(--muted)}
-ol.quick .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
-ol.quick .st{font-size:12px;color:var(--muted);white-space:nowrap}
-ol.quick .d{font-size:14px;color:var(--muted);display:block;line-height:1.6;grid-column:2/4}
-ul.list{list-style:none;padding:0;margin:14px 0 0}
-ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
-ul.list .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
-ul.list .st{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap}
-ul.list .d{display:block;font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px}
-ul.archive{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
-ul.archive li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
-ul.archive .dt{font-family:ui-monospace,Menlo,monospace;color:var(--muted);flex:none}
-.wk{border-top:1px solid var(--line);padding-top:26px;margin-top:40px}
-.wk .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent)}
-.wk h3{font-size:18px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
-.stats{display:flex;margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{flex:1;padding:12px 0 12px 12px}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat b{display:block;font:600 19px/1.2 ui-monospace,Menlo,monospace}
-.stat span{font-size:12px;color:var(--muted)}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
-  font-size:12px;line-height:1.9;color:var(--muted)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16.5px/1.85 var(--sans);font-feature-settings:"palt" 1;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:700px;margin:0 auto;padding:0 22px 96px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* 报头 */
+.masthead{display:flex;align-items:baseline;gap:12px;padding:30px 0 0}
+.brand{font-family:var(--serif);font-size:31px;font-weight:700;letter-spacing:.14em}
+.brand a{border:0}
+.flag{margin-left:auto;font-size:11px;letter-spacing:.18em;color:var(--accent);
+  border:1px solid var(--accent);padding:2px 6px;line-height:1.4;border-radius:1px}
+.rule{border-top:2px solid var(--ink);margin-top:12px}
+.rule.thin{border-top:1px solid var(--ink);margin-top:3px}
+.issue{display:flex;gap:14px;font-size:12px;color:var(--muted);padding:7px 0 0;
+  letter-spacing:.04em;flex-wrap:wrap}
+
+/* 头条 */
+.lead{margin-top:34px}
+.lead-tag{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;
+  color:var(--accent);margin-bottom:10px}
+.lead-tag::after{content:"";flex:1;height:1px;background:var(--rule)}
+.lead-title{font-family:var(--mono);font-size:23px;line-height:1.45;margin:0;
+  letter-spacing:-.01em;word-break:break-all;font-weight:600}
+.lead-meta{font-size:12.5px;color:var(--muted);margin:8px 0 0;letter-spacing:.02em}
+.lead-meta .mono{color:var(--ink)}
+.hook{font-family:var(--serif);font-size:20px;line-height:1.75;margin:18px 0 0;
+  padding-left:16px;border-left:2px solid var(--accent)}
+.prose{margin:20px 0 0}
+.prose p{margin:0 0 14px;color:#2b2a25}
+@media (prefers-color-scheme:dark){.prose p{color:#d5d1c6}}
+.prose b{font-weight:600;color:var(--ink);margin-right:.4em}
+.prose b::after{content:"·";margin-left:.4em;color:var(--muted);font-weight:400}
+
+/* 区块标题 */
+.sec{margin-top:46px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--ink);
+  padding-top:10px;margin-bottom:4px}
+.sec-head h2{font-family:var(--serif);font-size:16px;font-weight:700;margin:0;
+  letter-spacing:.1em}
+.sec-head span{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.04em}
+
+/* 速览列表 */
+ol.briefs{list-style:none;margin:0;padding:0}
+ol.briefs li{padding:14px 0 13px;border-bottom:1px solid var(--rule);position:relative}
+ol.briefs li:last-child{border-bottom:0}
+.row{display:flex;align-items:baseline;gap:10px}
+.name{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-.01em;
+  word-break:break-all}
+.name a{border-bottom:1px solid transparent}
+ol.briefs li:hover .name a,ul.list li:hover .name a{border-bottom-color:var(--accent)}
+.stars{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.line{margin:3px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.cat{font-size:10.5px;letter-spacing:.08em;color:var(--accent);border:1px solid var(--rule);
+  padding:1px 5px;border-radius:1px;white-space:nowrap;vertical-align:1px}
+.cat:hover{border-color:var(--accent)}
+
+/* 分区 */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.cats a{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);
+  padding:7px 11px;font-size:13.5px;border-radius:1px;transition:border-color .15s}
+.cats a:hover{border-color:var(--accent);color:var(--accent)}
+.cats b{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+
+/* 归档 */
+ul.archive{list-style:none;margin:14px 0 0;padding:0}
+ul.archive li{display:flex;align-items:baseline;gap:12px;padding:9px 0;
+  border-bottom:1px solid var(--rule);font-size:14px}
+ul.archive li:last-child{border-bottom:0}
+ul.archive .dt{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none}
+ul.archive .repo{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-left:auto;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%}
+
+/* 分区页列表 */
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:15px 0;border-bottom:1px solid var(--rule)}
+ul.list li:last-child{border-bottom:0}
+.from{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.empty{font-size:14px;color:var(--muted);padding:26px 0}
+
+/* 页脚 */
+footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:14px;
+  font-size:11.5px;line-height:1.9;color:var(--muted);letter-spacing:.02em}
+footer a{border-bottom:1px solid var(--rule)}
+
+/* 顶部导航（内页） */
+.backlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+  padding:9px 0 0;letter-spacing:.04em}
+.backlinks a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="kicker">分区</div>
-<h1>工具 &amp; 应用</h1>
-<p class="sub">8 条，按日期倒序</p>
-<nav><a href="../index.html">首页</a><a href="../weekly.html">本周特辑</a><a href="../c/skill.html">Skill 技能包</a><a href="../c/plugin.html">插件 &amp; MCP</a><a href="../c/workflow.html">工作流 &amp; 方法论</a><a href="../c/model.html">模型 &amp; 研究</a></nav>
-<ul class="list"><li><span class="name"><a href="https://github.com/gary23w/f-ck_data_brokers">gary23w/f-ck_data_brokers</a></span><span class="st">★2,249</span><span class="d">向几十家数据经纪商批量发退出与删除请求的脚本，跑一次少被卖一次。实际操作是发邮件，效果看对面配不配合。</span><a class="st" href="../daily/2026-11-30.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/sol1560/Captae">sol1560/Captae</a></span><span class="st">★1,291</span><span class="d">本地媒体下载器兼媒体库，带浏览器扩展，视频音频统一归档，跨 macOS/Windows/Linux。</span><a class="st" href="../daily/2026-11-30.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/linjiejim/ohmwork">linjiejim/ohmwork</a></span><span class="st">★893</span><span class="d">交互式电路课：每个概念配一个能拖、能调、会动的仿真，全中文。</span><a class="st" href="../weekly.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/Chingyim/Clack-Clack">Chingyim/Clack-Clack</a></span><span class="st">★510</span><span class="d">三只猫轮流陪你上班：你敲键盘它也敲，你动鼠标它也动。</span><a class="st" href="../weekly.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/Fanch-hui/agy-lab">Fanch-hui/agy-lab</a></span><span class="st">★466</span><span class="d">给 Google Antigravity 用的本地隔离实验环境，跑在 macOS 上，把 agent 的破坏面关进笼子。仅 macOS。</span><a class="st" href="../daily/2026-11-30.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/Root0ne/gguf-radar">Root0ne/gguf-radar</a></span><span class="st">★436</span><span class="d">扫 GGUF 模型文件里的隐藏载荷和被投毒的对话模板，不加载模型；还能重写一份干净副本。拉别人转的量化模型前跑一遍。</span><a class="st" href="../daily/2026-11-30.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/Root0ne/gguf-radar">Root0ne/gguf-radar</a></span><span class="st">★434</span><span class="d">检查 GGUF 模型文件里藏的恶意载荷和被投毒的对话模板，而且不加载、不运行模型。</span><a class="st" href="../weekly.html">2026-11-30</a></li><li><span class="name"><a href="https://github.com/fzakaria/tabc">fzakaria/tabc</a></span><span class="st">★328</span><span class="d">一个 OCI runtime，把每个容器跑在一个浏览器标签页里——标签就是沙箱。</span><a class="st" href="../weekly.html">2026-11-30</a></li></ul>
+<header class="masthead">
+  <div class="brand"><a href="index.html">新仓日报</a></div>
+  <div class="flag">GitHub</div>
+</header>
+<div class="rule"></div>
+<div class="rule thin"></div>
+<div class="issue"><span>第 分区 期</span><span>工具 &amp; 应用</span><span>8 条</span></div><div class="backlinks"><a href="../index.html">← 最新一期</a><a href="../weekly.html">本周特辑</a><a href="../c/skill.html">Skill 技能包</a><a href="../c/plugin.html">插件 &amp; MCP</a><a href="../c/workflow.html">工作流 &amp; 方法论</a><a href="../c/model.html">模型 &amp; 研究</a></div><section class="sec" style="margin-top:26px"><ul class="list"><li>
+  <div class="row"><span class="name"><a href="https://github.com/gary23w/f-ck_data_brokers">gary23w/f-ck_data_brokers</a></span>
+  <span class="stars">★2,249</span></div>
+  <p class="line">向几十家数据经纪商批量发退出与删除请求的脚本，跑一次少被卖一次。实际操作是发邮件，效果看对面配不配合。</p>
+  <div class="row"><a class="from" href="../daily/2026-11-30.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/sol1560/Captae">sol1560/Captae</a></span>
+  <span class="stars">★1,291</span></div>
+  <p class="line">本地媒体下载器兼媒体库，带浏览器扩展，视频音频统一归档，跨 macOS/Windows/Linux。</p>
+  <div class="row"><a class="from" href="../daily/2026-11-30.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/linjiejim/ohmwork">linjiejim/ohmwork</a></span>
+  <span class="stars">★893</span></div>
+  <p class="line">交互式电路课：每个概念配一个能拖、能调、会动的仿真，全中文。</p>
+  <div class="row"><a class="from" href="../weekly.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/Chingyim/Clack-Clack">Chingyim/Clack-Clack</a></span>
+  <span class="stars">★510</span></div>
+  <p class="line">三只猫轮流陪你上班：你敲键盘它也敲，你动鼠标它也动。</p>
+  <div class="row"><a class="from" href="../weekly.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/Fanch-hui/agy-lab">Fanch-hui/agy-lab</a></span>
+  <span class="stars">★466</span></div>
+  <p class="line">给 Google Antigravity 用的本地隔离实验环境，跑在 macOS 上，把 agent 的破坏面关进笼子。仅 macOS。</p>
+  <div class="row"><a class="from" href="../daily/2026-11-30.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/Root0ne/gguf-radar">Root0ne/gguf-radar</a></span>
+  <span class="stars">★436</span></div>
+  <p class="line">扫 GGUF 模型文件里的隐藏载荷和被投毒的对话模板，不加载模型；还能重写一份干净副本。拉别人转的量化模型前跑一遍。</p>
+  <div class="row"><a class="from" href="../daily/2026-11-30.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/Root0ne/gguf-radar">Root0ne/gguf-radar</a></span>
+  <span class="stars">★434</span></div>
+  <p class="line">检查 GGUF 模型文件里藏的恶意载荷和被投毒的对话模板，而且不加载、不运行模型。</p>
+  <div class="row"><a class="from" href="../weekly.html">第 2026-11-30 期 →</a></div>
+</li><li>
+  <div class="row"><span class="name"><a href="https://github.com/fzakaria/tabc">fzakaria/tabc</a></span>
+  <span class="stars">★328</span></div>
+  <p class="line">一个 OCI runtime，把每个容器跑在一个浏览器标签页里——标签就是沙箱。</p>
+  <div class="row"><a class="from" href="../weekly.html">第 2026-11-30 期 →</a></div>
+</li></ul></section>
 <footer>数据来自 GitHub Search API。刷星农场按模板文案、owner 名规律、体积/星数比过滤，
 按 star 排序前 100 的当日新仓里约八成是这类。判断只代表作者观点，项目信息以仓库为准。</footer>
 </div>
