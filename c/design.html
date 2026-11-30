@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审美 &amp; 设计 · 新仓日报</title>
+<meta name="description" content="审美 &amp; 设计 分类汇总">
+<style>
+:root{
+  --paper:#f5f2ea; --ink:#17171a; --body:#2e2d2a; --muted:#5f5c55; --rule:#ddd7c7;
+  --accent:#a83a22; --chip:#eae4d4;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#141413;--ink:#e9e5da;--body:#cdc8bc;--muted:#a09a8d;--rule:#2c2b26;
+        --accent:#e07a5f;--chip:#24231f}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);
+  font:16.5px/1.85 var(--sans);font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:0}
+*{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+input,textarea{caret-color:var(--accent)}
+.wrap{max-width:664px;margin:0 auto;padding:0 22px 96px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* 报头：一行，没有上层标签 */
+.mast{max-width:664px;margin:0 auto;padding:34px 22px 0;display:flex;
+  align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.16em;
+  color:var(--ink);line-height:1.2}
+.issueline{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);
+  letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rulehead{max-width:664px;margin:14px auto 0;padding:0 22px}
+.rulehead hr{border:0;border-top:2px solid var(--ink);margin:0}
+
+/* 头条：仓库名自己当标题 */
+.lead{margin-top:40px}
+.repo{font-family:var(--mono);font-size:26px;line-height:1.4;font-weight:700;margin:0;
+  letter-spacing:-.02em;word-break:break-all;color:var(--ink)}
+.repo a:hover{color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.facts span+span::before{content:"·";margin:0 8px;color:var(--rule)}
+.facts .num{font-family:var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.summary{font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);
+  margin:18px 0 0}
+.parts{margin:22px 0 0}
+.parts p{margin:0 0 16px}
+.parts .lb{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);
+  margin-bottom:1px}
+
+/* 区块标题：就是标题，不带序号不带标签 */
+.sec{margin-top:56px}
+.sec h2{font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:.12em;
+  color:var(--ink);margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+
+/* 速览：真表格 */
+table.briefs{width:100%;border-collapse:collapse;margin-top:2px}
+table.briefs th{font-size:11.5px;font-weight:500;letter-spacing:.14em;color:var(--muted);
+  text-align:left;padding:9px 0 7px;border-bottom:1px solid var(--rule)}
+table.briefs th.num,table.briefs td.num{text-align:right;font-family:var(--mono);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+table.briefs td{vertical-align:top;padding:13px 0 14px;border-bottom:1px solid var(--rule)}
+table.briefs td.i{width:2.2em;font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  padding-top:15px}
+table.briefs td.id{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--ink);
+  letter-spacing:-.01em;word-break:break-all;padding-right:14px}
+table.briefs td.num{font-size:12.5px;color:var(--muted);padding-top:15px;padding-left:10px}
+table.briefs td.id .d{display:block;font-family:var(--sans);font-weight:400;font-size:14px;
+  line-height:1.7;color:var(--muted);margin-top:4px;letter-spacing:0;max-width:34em}
+table.briefs tr:hover td.id{color:var(--accent)}
+td.cat{width:7em;padding-top:15px;padding-left:10px}
+.cat a{font-size:11.5px;letter-spacing:.02em;color:var(--muted);border-bottom:1px dotted var(--rule);
+  padding-bottom:1px;white-space:nowrap}
+.cat a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* 分区：一行字，像图例 */
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 0;font-size:13.5px}
+.legend a{display:inline-flex;align-items:baseline;gap:6px;border-bottom:1px solid transparent;
+  padding-bottom:2px}
+.legend a:hover{border-bottom-color:var(--accent)}
+.legend b{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:400;
+  font-variant-numeric:tabular-nums}
+
+/* 归档 */
+table.archive{width:100%;border-collapse:collapse;margin-top:2px}
+table.archive td{padding:9px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+table.archive td.dt{font-family:var(--mono);font-size:12.5px;color:var(--muted);width:8em;
+  font-variant-numeric:tabular-nums}
+table.archive td.repo{font-family:var(--mono);font-size:12.5px;color:var(--muted);
+  text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22em}
+
+/* 分区页 / 通用列表 */
+table.list{width:100%;border-collapse:collapse;margin-top:2px}
+table.list td{padding:13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.list td.id{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--ink);
+  padding-right:14px;word-break:break-all}
+table.list td.num{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--muted);
+  white-space:nowrap;padding-top:15px;font-variant-numeric:tabular-nums}
+table.list td.d{display:block;font-size:14px;line-height:1.7;color:var(--muted);margin-top:3px}
+table.list td.from{text-align:right;white-space:nowrap;font-size:11.5px;color:var(--muted);
+  padding-top:15px}
+.empty{padding:22px 0;font-size:14px;color:var(--muted);border-bottom:1px solid var(--rule)}
+
+/* 页脚与内页导航 */
+.subnav{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--muted);
+  margin-top:22px}
+.subnav a{border-bottom:1px solid var(--rule);padding-bottom:1px}
+.subnav a:hover{border-color:var(--accent)}
+@media (max-width:620px){
+  .repo{font-size:21px}
+  .summary{font-size:18px}
+  table.briefs td.i,table.briefs th.i{display:none}
+  table.briefs td.cat,table.briefs th.cat{display:none}
+  table.archive td.repo{max-width:9em}
+  .brand{font-size:24px}
+}
+footer{max-width:664px;margin:64px auto 0;padding:14px 22px 0;border-top:1px solid var(--rule);
+  font-size:12px;line-height:1.95;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="index.html">新仓日报</a>
+  <div class="issueline">审美 &amp; 设计 · 2 条</div>
+</header>
+<div class="rulehead"><hr></div><div class="wrap"><div class="subnav"><a href="../index.html">最新一期</a><a href="../weekly.html">本周特辑</a><a href="../c/skill.html">Skill 技能包</a><a href="../c/plugin.html">插件 &amp; MCP</a><a href="../c/workflow.html">工作流 &amp; 方法论</a><a href="../c/tool.html">工具 &amp; 应用</a><a href="../c/model.html">模型 &amp; 研究</a></div><section class="sec" style="margin-top:30px"><h2>审美 &amp; 设计</h2><table class="list"><tbody><tr>
+  <td class="id"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a>
+    <span class="d">设计知识库型 skill：按间距、配色、动效、组件状态分成可单独调用的模块，也能拼成一套设计语言。194 条推理规则、80 个可检索的界面风格。</span></td>
+  <td class="num">★156,032</td>
+  <td class="from"></td>
+</tr><tr>
+  <td class="id"><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a>
+    <span class="d">给编码 agent 的设计词表。一组命令（polish / bolder / critique / audit）把「再高级一点」这种空话翻成具体动作，另有 62 条确定性规则专抓 AI 丑：紫蓝渐变、卡片套卡片、灰字压彩底。</span></td>
+  <td class="num">★119,100</td>
+  <td class="from"></td>
+</tr></tbody></table></section></div>
+<footer>数据来自 GitHub Search API。刷星农场按模板文案、owner 名规律、体积/星数比过滤，
+按 star 排序前 100 的当日新仓里约八成是这类。判断只代表作者观点，项目信息以仓库为准。</footer>
+</body>
+</html>
