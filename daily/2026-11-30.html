@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-11-30 · GitHub 新仓日报</title>
+<meta name="description" content="每日新建仓库的中文拆解">
+<style>
+:root{--bg:#fbfaf7;--ink:#17171a;--muted:#6e6e75;--line:#e0ddd4;--accent:#a3341f;--chip:#f0ede4}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--ink:#ececea;--muted:#9b9b9f;
+  --line:#2b2b2e;--accent:#e0795f;--chip:#1f1f22}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-feature-settings:"palt" 1}
+.wrap{max-width:712px;margin:0 auto;padding:36px 22px 80px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{color:var(--accent);border-color:var(--accent)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-size:28px;line-height:1.32;margin:10px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+nav{margin:18px 0 0;font-size:13px;color:var(--muted)}
+nav a{margin-right:14px;border:0}
+h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;
+  margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.deep{margin-top:20px}
+.deep .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.1em}
+.deep h3{font-size:20px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  letter-spacing:-.01em;word-break:break-all}
+.meta{font-size:13px;color:var(--muted);margin:0 0 14px}
+.hook{font-size:17px;line-height:1.7;margin:0 0 14px;padding-left:14px;border-left:2px solid var(--accent)}
+.sec{margin:0 0 12px}
+.sec b{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.sec p{margin:0}
+ol.quick{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
+ol.quick li{counter-increment:q;padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+ol.quick li::before{content:counter(q);font:600 12px/1.9 ui-monospace,Menlo,monospace;
+  color:var(--muted);flex:none;width:1.4em}
+ol.quick .name{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+ol.quick .st{font-size:12px;color:var(--muted);white-space:nowrap}
+ol.quick .d{font-size:14px;color:var(--muted);display:block;line-height:1.6}
+ul.archive{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+ul.archive li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+ul.archive .dt{font-family:ui-monospace,Menlo,monospace;color:var(--muted);flex:none}
+.wk{border-top:1px solid var(--line);padding-top:26px;margin-top:40px}
+.wk .no{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent)}
+.wk h3{font-size:18px;margin:6px 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.stats{display:flex;margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;padding:12px 0 12px 12px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font:600 19px/1.2 ui-monospace,Menlo,monospace}
+.stat span{font-size:12px;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;
+  font-size:12px;line-height:1.9;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">GitHub 新仓日报</div>
+<h1>2026-11-30</h1>
+<p class="sub">1 条深拆 · 6 条速览</p>
+<nav><a href="index.html">首页</a><a href="../weekly.html">本周特辑</a></nav>
+<article class="deep">
+  <div class="no">深拆</div>
+  <h3><a href="https://github.com/alesha-pro/llm.asm">alesha-pro/llm.asm</a></h3>
+  <p class="meta"><span class="mono">★3,812</span> · Assembly ·
+     建于 2026-11-25</p>
+  <p class="hook">纯汇编把 Qwen3-0.6B 塞进 15KB 的静态 ELF，零 libc、零依赖。</p>
+  <div class="sec"><b>它是做什么的</b><p>三个递进的小项目：15.1KB 的推理 ELF（40 线程 126.8 token/s，与 PyTorch 对齐 64/64）、25.4KB 的可引导裸机 OS（74–94ms 启动，KVM 16 核 134.9 token/s）、33.9KB 的 Mini-GPT 训练器带 Braille 终端界面。全手写 x86-64 NASM。</p></div>
+  <div class="sec"><b>为什么值得看</b><p>它回答的是“极限约束下还能不能跑起来”：没有 libc 就没有 malloc，矩阵乘法要自己写 AVX2，文件 IO 要自己接 BIOS 或 syscall。这类作品少见，因为投入产出比对工程能力的要求太高。</p></div>
+  <div class="sec"><b>适合谁 / 风险</b><p>别当推理服务用——没有 API、没有批处理。数字是作者自测，“比 llama.cpp 快 18%–36%”要在你自己机器上复现才算数。真要看的是构建方式，不是性能。</p></div>
+</article>
+<h2>速览 6 条</h2>
+<ol class="quick"><li><span class="name"><a href="https://github.com/gary23w/f-ck_data_brokers">gary23w/f-ck_data_brokers</a></span>
+        <span class="st">★2,249</span>
+        <span class="d">向几十家数据经纪商批量发退出与删除请求的脚本，跑一次少被卖一次。实际操作是发邮件，效果看对面配不配合。</span></li><li><span class="name"><a href="https://github.com/sol1560/Captae">sol1560/Captae</a></span>
+        <span class="st">★1,291</span>
+        <span class="d">本地媒体下载器兼媒体库，带浏览器扩展，视频音频统一归档，跨 macOS/Windows/Linux。</span></li><li><span class="name"><a href="https://github.com/Moh4696/inkworks-skill">Moh4696/inkworks-skill</a></span>
+        <span class="st">★660</span>
+        <span class="d">agent skill：把任意主题画成“它怎么运作”的 3D 交互剖面图，像工程手册里的分解图，比文字解释直观。</span></li><li><span class="name"><a href="https://github.com/Fanch-hui/agy-lab">Fanch-hui/agy-lab</a></span>
+        <span class="st">★466</span>
+        <span class="d">给 Google Antigravity 用的本地隔离实验环境，跑在 macOS 上，把 agent 的破坏面关进笼子。仅 macOS。</span></li><li><span class="name"><a href="https://github.com/Root0ne/gguf-radar">Root0ne/gguf-radar</a></span>
+        <span class="st">★436</span>
+        <span class="d">扫 GGUF 模型文件里的隐藏载荷和被投毒的对话模板，不加载模型；还能重写一份干净副本。拉别人转的量化模型前跑一遍。</span></li><li><span class="name"><a href="https://github.com/Robbyant/lingbot-map-v2">Robbyant/lingbot-map-v2</a></span>
+        <span class="st">★429</span>
+        <span class="d">LingBot-Map 2.0，几何流式基座模型。偏研究，离能直接上手还有距离。</span></li></ol>
+<p class="sub" style="margin-top:16px">注：池子里 41 条候选，能看的就这些。nexu-io/opengame（“让 AI 帮你发出第一款百万美元游戏”）和 erkamyaman/rea-games 这类是营销号写法，跳过了。</p>
+<footer>数据来自 GitHub Search API。刷星农场按模板文案、owner 名规律、体积/星数比过滤，
+按 star 排序前 100 的当日新仓里约八成是这类。判断只代表作者观点，项目信息以仓库为准。</footer>
+</div>
+</body>
+</html>
