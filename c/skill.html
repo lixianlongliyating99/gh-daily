@@ -42,7 +42,15 @@ a{color:inherit;text-decoration:none}
 /* 顶栏 */
 .nav{position:sticky;top:0;z-index:20;background:rgba(22,28,26,.82);
   backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:26px;height:60px}
+.navrow{display:flex;align-items:center;gap:26px;height:56px}
+.tabs{display:flex;gap:20px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:baseline;gap:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;transition:.18s}
+.tab b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--line)}
+.tab:hover{color:var(--ink-2)}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tab.on b{color:var(--accent)}
 .wordmark{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.01em}
 .wordmark b{color:var(--accent);font-weight:600}
 .navlinks{display:flex;gap:20px;font-size:13.5px;color:var(--ink-2)}
@@ -177,11 +185,14 @@ footer .wrap{max-width:1180px}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="wordmark" href="../index.html">新仓<b>日报</b></a>
-  <nav class="navlinks"><a href="../index.html">最新一期</a><a href="../weekly.html">本周特辑</a></nav>
-  <div class="issuemeta">Skill 技能包 · 2 条</div>
-</div></header><div class="wrap"><div class="pagetop"><h1>Skill 技能包</h1><div class="back"><a href="../index.html">← 最新一期</a></div></div><section class="sec"><table class="list"><thead><tr><th class="idx">#</th><th>仓库</th><th>一句话</th><th class="num">★</th></tr></thead><tbody><tr>
+<header class="nav">
+  <div class="wrap navrow">
+    <a class="wordmark" href="../index.html">新仓<b>日报</b></a>
+    <nav class="navlinks"><a href="../index.html">最新一期</a><a href="../weekly.html">本周特辑</a></nav>
+    <div class="issuemeta">Skill 技能包 · 2 条</div>
+  </div>
+  <div class="wrap tabs"><a class="tab" href="../index.html">全部</a><a class="tab on" href="../c/skill.html">Skill 技能包<b>2</b></a><a class="tab" href="../c/plugin.html">插件 &amp; MCP<b>0</b></a><a class="tab" href="../c/workflow.html">工作流 &amp; 方法论<b>0</b></a><a class="tab" href="../c/tool.html">工具 &amp; 应用<b>8</b></a><a class="tab" href="../c/model.html">模型 &amp; 研究<b>3</b></a><a class="tab" href="../c/design.html">审美 &amp; 设计<b>2</b></a></div>
+</header><div class="wrap"><div class="pagetop"><h1>Skill 技能包</h1><div class="back"><a href="../index.html">← 最新一期</a></div></div><section class="sec"><table class="list"><thead><tr><th class="idx">#</th><th>仓库</th><th>一句话</th><th class="num">★</th></tr></thead><tbody><tr>
   <td class="idx">01</td>
   <td class="name"><a href="https://github.com/Moh4696/inkworks-skill">Moh4696/<wbr>inkworks-skill</a></td>
   <td class="desc">agent skill：把任意主题画成“它怎么运作”的 3D 交互剖面图，像工程手册里的分解图，比文字解释直观。</td>

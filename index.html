@@ -42,7 +42,15 @@ a{color:inherit;text-decoration:none}
 /* 顶栏 */
 .nav{position:sticky;top:0;z-index:20;background:rgba(22,28,26,.82);
   backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:26px;height:60px}
+.navrow{display:flex;align-items:center;gap:26px;height:56px}
+.tabs{display:flex;gap:20px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:baseline;gap:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;transition:.18s}
+.tab b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--line)}
+.tab:hover{color:var(--ink-2)}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tab.on b{color:var(--accent)}
 .wordmark{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.01em}
 .wordmark b{color:var(--accent);font-weight:600}
 .navlinks{display:flex;gap:20px;font-size:13.5px;color:var(--ink-2)}
@@ -177,11 +185,14 @@ footer .wrap{max-width:1180px}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="wordmark" href="index.html">新仓<b>日报</b></a>
-  <nav class="navlinks"><a href="index.html">最新一期</a><a href="weekly.html">本周特辑</a></nav>
-  <div class="issuemeta">第 001 期 · 2026-11-30</div>
-</div></header><div class="wrap"><section class="hero" data-enter>
+<header class="nav">
+  <div class="wrap navrow">
+    <a class="wordmark" href="index.html">新仓<b>日报</b></a>
+    <nav class="navlinks"><a href="index.html">最新一期</a><a href="weekly.html">本周特辑</a></nav>
+    <div class="issuemeta">第 001 期 · 2026-11-30</div>
+  </div>
+  <div class="wrap tabs"><a class="tab on" href="index.html">全部</a><a class="tab" href="c/skill.html">Skill 技能包<b>2</b></a><a class="tab" href="c/plugin.html">插件 &amp; MCP<b>0</b></a><a class="tab" href="c/workflow.html">工作流 &amp; 方法论<b>0</b></a><a class="tab" href="c/tool.html">工具 &amp; 应用<b>8</b></a><a class="tab" href="c/model.html">模型 &amp; 研究<b>3</b></a><a class="tab" href="c/design.html">审美 &amp; 设计<b>2</b></a></div>
+</header><div class="wrap"><section class="hero" data-enter>
   <div>
     <h1><a href="https://github.com/alesha-pro/llm.asm">alesha-pro/<wbr>llm.asm</a></h1>
     <p class="lead">纯汇编把 Qwen3-0.6B 塞进 15KB 的静态 ELF，零 libc、零依赖。</p>
@@ -231,7 +242,7 @@ footer .wrap{max-width:1180px}
   <td class="desc">LingBot-Map 2.0，几何流式基座模型。偏研究，离能直接上手还有距离。</td>
   <td class="cat"><a class="chip" href="c/model.html">模型 &amp; 研究</a></td>
   <td class="num">429</td>
-</tr></tbody></table><p class="note">池子里 41 条候选，能看的就这些。nexu-io/opengame（“让 AI 帮你发出第一款百万美元游戏”）和 erkamyaman/rea-games 这类是营销号写法，跳过了。</p></section><section class="sec"><div class="sec-head"><h2>分区</h2><span class="count">按类型归档</span></div><div class="cats"><a href="c/skill.html">Skill 技能包<b>2</b></a><a href="c/plugin.html">插件 &amp; MCP<b>0</b></a><a href="c/workflow.html">工作流 &amp; 方法论<b>0</b></a><a href="c/tool.html">工具 &amp; 应用<b>8</b></a><a href="c/model.html">模型 &amp; 研究<b>3</b></a><a href="c/design.html">审美 &amp; 设计<b>2</b></a></div></section><section class="sec"><div class="sec-head"><h2>归档</h2></div><div class="archive"><a href="daily/2026-11-30.html"><span class="d">2026-11-30</span><span class="n">第 001 期</span><span class="r">alesha-pro/llm.asm</span></a></div></section></div>
+</tr></tbody></table><p class="note">池子里 41 条候选，能看的就这些。nexu-io/opengame（“让 AI 帮你发出第一款百万美元游戏”）和 erkamyaman/rea-games 这类是营销号写法，跳过了。</p></section><section class="sec"><div class="sec-head"><h2>归档</h2></div><div class="archive"><a href="daily/2026-11-30.html"><span class="d">2026-11-30</span><span class="n">第 001 期</span><span class="r">alesha-pro/llm.asm</span></a></div></section></div>
 <footer><div class="wrap">数据来自 GitHub Search API。刷星农场按模板文案、owner 名规律、体积/星数比过滤，
 按 star 排序前 100 的当日新仓里约八成是这类。判断只代表作者观点，项目信息以仓库为准。</div></footer>
 </body>
