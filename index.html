@@ -1905,5 +1905,13 @@
   });
 })();
 </script>
+<!-- link-fix -->
+<script>
+(function () {
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    a.setAttribute('contenteditable', 'false');
+  });
+})();
+</script>
 </body>
 </html>
