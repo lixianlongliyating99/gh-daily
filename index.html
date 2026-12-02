@@ -1911,6 +1911,16 @@
   document.querySelectorAll('a[href]').forEach(function (a) {
     a.setAttribute('contenteditable', 'false');
   });
+  // contenteditable 里点链接有时只剩落光标，这里显式接管一次
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !a.closest('[contenteditable="true"]')) return;
+    var href = a.getAttribute('href');
+    if (!href) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (href.charAt(0) === '#') location.hash = href; else location.href = href;
+  }, true);
 })();
 </script>
 </body>
