@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-enter-root>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 005 期 · 2026-12-07 · 新仓日报</title>
+<meta name="description" content="每日新建仓库的中文拆解">
+<meta name="theme-color" content="#161c1a">
+<meta property="og:title" content="第 005 期 · 2026-12-07 · 新仓日报">
+<meta property="og:description" content="每日新建仓库的中文拆解">
+<style>
+@font-face{font-family:'Cabinet Grotesk';font-weight:500;font-display:swap;src:url('../fonts/CabinetGrotesk-500.woff2') format('woff2')}
+@font-face{font-family:'Cabinet Grotesk';font-weight:700;font-display:swap;src:url('../fonts/CabinetGrotesk-700.woff2') format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:400;font-display:swap;src:url('../fonts/Satoshi-400.woff2') format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:500;font-display:swap;src:url('../fonts/Satoshi-500.woff2') format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:700;font-display:swap;src:url('../fonts/Satoshi-700.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url('../fonts/JetBrainsMono-400.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url('../fonts/JetBrainsMono-500.woff2') format('woff2')}
+
+:root{
+  --bg:#161c1a; --surface:#1f2725; --surface-2:#252e2b;
+  --ink:#e6e4dc; --ink-2:#b9c2bd; --muted:#8b968f;
+  --line:#2b342f; --accent:#9fc7b8;
+  --display:'Cabinet Grotesk','PingFang SC','Microsoft YaHei',sans-serif;
+  --sans:'Satoshi','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px; --r-lg:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border:3px solid var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(22,28,26,.82);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;align-items:center;gap:26px;height:56px}
+.tabs{display:flex;gap:20px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:baseline;gap:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;transition:.18s}
+.tab b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--line)}
+.tab:hover{color:var(--ink-2)}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tab.on b{color:var(--accent)}
+.wordmark{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.01em}
+.wordmark b{color:var(--accent);font-weight:600}
+.navlinks{display:flex;gap:20px;font-size:13.5px;color:var(--ink-2)}
+.navlinks a{transition:color .18s}
+.navlinks a:hover{color:var(--accent)}
+.issuemeta{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);
+  letter-spacing:.02em;white-space:nowrap}
+
+/* 首屏 */
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:0 56px;align-items:start;
+  padding:72px 0 48px}
+.hero h1{font-family:var(--display);font-size:clamp(34px,4.4vw,58px);line-height:1.02;
+  letter-spacing:-.03em;font-weight:700;margin:0;word-break:normal;overflow-wrap:break-word;hyphens:none}
+.hero h1 a{transition:color .18s}
+.hero h1 a:hover{color:var(--accent)}
+.hero .lead{font-size:20px;line-height:1.6;color:var(--ink-2);margin:22px 0 0;max-width:34ch}
+.hero .row{display:flex;align-items:center;gap:18px;margin:32px 0 0;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;
+  border-radius:999px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:500;
+  transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}
+.btn:hover{transform:translateY(-1px);background:var(--accent)}
+.btn:active{transform:translateY(0) scale(.99)}
+.facts{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:flex;gap:0}
+.facts span+span::before{content:"·";margin:0 9px;color:var(--line)}
+
+/* 首屏右侧：产品图被画框切掉 */
+.frame{position:relative;background:var(--surface);border-radius:var(--r-lg);
+  padding:30px 0 0 30px;overflow:hidden}
+.frame img{display:block;width:calc(100% + 110px);max-width:none;border-radius:var(--r) 0 0 0;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.75)}
+.frame::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg);
+  box-shadow:inset 0 0 0 1px rgba(230,228,220,.07);pointer-events:none}
+
+/* 进场：整块只进一次 */
+[data-enter]>*{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.07s}
+[data-enter]>*:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.btn,.frame img{transition:none}}
+
+/* 区块 */
+.sec{padding:44px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.sec h2{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.02em;margin:0}
+.sec-head .count{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.sec p.note{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:64ch}
+
+/* 速览表 */
+table.list{width:100%;border-collapse:collapse;margin-top:14px}
+table.list th{font-size:11.5px;font-weight:500;letter-spacing:.1em;color:var(--muted);
+  text-align:left;padding:0 0 10px;border-bottom:1px solid var(--line)}
+table.list th.num,table.list td.num{text-align:right;font-family:var(--mono);
+  font-variant-numeric:tabular-nums}
+table.list td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);
+  vertical-align:top;transition:background .18s}
+table.list tr:hover td{background:var(--surface)}
+table.list td.idx{width:3.2em;font-family:var(--mono);font-size:12px;color:var(--muted);
+  padding-top:21px}
+table.list td.name{width:30%;min-width:15em}
+table.list td.name a{font-family:var(--mono);font-size:14.5px;font-weight:500;
+  letter-spacing:-.01em;word-break:normal;overflow-wrap:break-word;transition:color .18s}
+table.list tr:hover td.name a{color:var(--accent)}
+table.list td.desc{font-size:14.5px;line-height:1.65;color:var(--ink-2);padding-right:28px}
+table.list td.cat{width:9em;padding-top:21px}
+table.list td.num{width:6em;padding-top:21px;font-size:13px;color:var(--ink-2)}
+.chip{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap;transition:.18s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 分区 */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:18px}
+.cats a{display:flex;align-items:baseline;gap:10px;padding:16px 18px;background:var(--bg);
+  font-size:14px;transition:background .18s}
+.cats a:hover{background:var(--surface)}
+.cats b{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500;margin-left:auto}
+
+/* 归档 */
+.archive{margin-top:18px;border-top:1px solid var(--line)}
+.archive a{display:flex;align-items:baseline;gap:18px;padding:14px 16px 14px 0;
+  border-bottom:1px solid var(--line);font-size:14.5px;transition:background .18s}
+.archive a:hover{background:var(--surface)}
+.archive .d{font-family:var(--mono);font-size:13px;color:var(--muted);width:7.5em;flex:none}
+.archive .n{font-family:var(--mono);font-size:13px;color:var(--ink)}
+.archive .r{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+/* 内页 */
+.pagetop{padding:56px 0 8px}
+.pagetop h1{font-family:var(--display);font-size:clamp(30px,3.6vw,46px);line-height:1.06;
+  letter-spacing:-.03em;font-weight:700;margin:0;word-break:break-all}
+.pagetop .sub{margin:14px 0 0;color:var(--ink-2);font-size:16px;max-width:44ch}
+.back{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.back a:hover{color:var(--accent)}
+.parts{margin:28px 0 0;max-width:62ch}
+.parts .lb{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--accent);
+  display:block;margin:22px 0 4px}
+.parts p{margin:0;font-size:16.5px;line-height:1.78;color:var(--ink-2)}
+.empty{padding:24px 0;color:var(--muted);font-size:14.5px;border-bottom:1px solid var(--line)}
+
+footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 60px;
+  color:var(--muted);font-size:12.5px;line-height:1.9}
+footer .wrap{max-width:1180px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .hero .lead{max-width:none}
+  .frame{margin-top:36px;padding:22px 0 0 22px}
+  .cats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .navlinks{display:none}
+  .hero{padding:40px 0 32px}
+  .hero h1{font-size:34px;line-height:1.1}
+  .hero .lead{font-size:17px}
+  /* 手机上表格改成逐条堆叠，避免横向撑破 */
+  table.list,table.list tbody,table.list tr,table.list td{display:block;width:auto}
+  table.list thead{display:none}
+  table.list tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  table.list td{padding:0;border:0}
+  table.list td.idx,table.list td.cat{display:none}
+  table.list td.name{margin:0 0 6px}
+  table.list td.name a{font-size:15px}
+  table.list td.desc{padding:0;font-size:14.5px}
+  table.list td.num{text-align:left;margin-top:8px;color:var(--muted);font-size:12.5px}
+  table.list td.num::before{content:"★"}
+  .cats{grid-template-columns:1fr}
+  .archive .r{display:none}
+  .archive .n{white-space:nowrap}
+  footer .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap navrow">
+    <a class="wordmark" href="../index.html">新仓<b>日报</b></a>
+    <nav class="navlinks"><a href="../index.html">最新一期</a><a href="../weekly.html">本周特辑</a></nav>
+    <div class="issuemeta">第 005 期 · 2026-12-07</div>
+  </div>
+  <div class="wrap tabs"><a class="tab on" href="../index.html">全部</a><a class="tab" href="../c/skill.html">Skill 技能包<b>17</b></a><a class="tab" href="../c/plugin.html">插件 &amp; MCP<b>5</b></a><a class="tab" href="../c/workflow.html">工作流 &amp; 方法论<b>1</b></a><a class="tab" href="../c/tool.html">工具 &amp; 应用<b>13</b></a><a class="tab" href="../c/model.html">模型 &amp; 研究<b>5</b></a><a class="tab" href="../c/design.html">审美 &amp; 设计<b>2</b></a></div>
+</header><div class="wrap"><div class="pagetop"><h1><a href="https://github.com/HKUDS/Game-Anything">HKUDS/Game-Anything</a></h1><p class="sub">把你想学的东西直接变成一个小浏览器游戏，概念写在规则里——想学排序就去仓库理货，想学乐理就组个街头乐队。</p></div><div class="back"><a href="../index.html">← 最新一期</a><a href="../c/tool.html">工具 &amp; 应用</a></div><div class="parts"><span class="lb">干什么</span><p>港大 HKUDS 出的项目，一条 Learn → Build → Play → Reflect → Improve 的循环：跟编码助手说清要学的目标，它生成一个浏览器游戏，规则本身编码了知识点，赢的条件就是用对概念。附带 GameHub 社区收录和 AGX 平台，agent 也能在同一套规则里训练自己的策略。</p><span class="lb">为什么值得看</span><p>学习资料不缺，缺的是「用上一次」。把概念塞进游戏规则，你就得反复做判断、看后果、回头复盘，这跟看完一篇教程是两种记忆。示例做得挺具体：Big-O 复杂度是仓库理货，和弦功能是街头乐队，法庭证据规则是反对提问。</p><span class="lb">适合谁</span><p>989 星、12 月 6 日刚发布，游戏生成的质量全看你的模型和提示词，差的时候会生成一个只会点按钮的壳。AGX 那个在线平台是另一个入口，别把仓库和平台混为一谈。想靠它刷完一门课不现实，适合挑单个概念试。</p></div><section class="sec"><div class="sec-head"><h2>速览</h2><span class="count">6 条</span></div><table class="list">
+<thead><tr><th class="idx">#</th><th>仓库</th><th>一句话</th><th class="cat">分类</th>
+<th class="num">★</th></tr></thead>
+<tbody><tr>
+  <td class="idx">01</td>
+  <td class="name"><a href="https://github.com/EL4CTEO/rust-blender-mcp">EL4CTEO/<wbr>rust-blender-mcp</a></td>
+  <td class="desc">Blender 的 MCP 接口用 Rust 重写，工具调用快约二十倍，跟昨天那个 forma 是同一条思路。</td>
+  <td class="cat"><a class="chip" href="../c/plugin.html">插件 &amp; MCP</a></td>
+  <td class="num">265</td>
+</tr><tr>
+  <td class="idx">02</td>
+  <td class="name"><a href="https://github.com/DrCintas/quantum-safe">DrCintas/<wbr>quantum-safe</a></td>
+  <td class="desc">把现有代码库迁移到后量子密码学：混合 ML-KEM 与签名，让 agent 自己做密码学替换。</td>
+  <td class="cat"><a class="chip" href="../c/skill.html">Skill 技能包</a></td>
+  <td class="num">166</td>
+</tr><tr>
+  <td class="idx">03</td>
+  <td class="name"><a href="https://github.com/kasonye/browser-pilot">kasonye/<wbr>browser-pilot</a></td>
+  <td class="desc">基于浏览器调试协议的交互式 QA 引擎，加一个 MCP server，让 agent 自己点页面查问题。</td>
+  <td class="cat"><a class="chip" href="../c/plugin.html">插件 &amp; MCP</a></td>
+  <td class="num">161</td>
+</tr><tr>
+  <td class="idx">04</td>
+  <td class="name"><a href="https://github.com/ethanplusai/designtaste">ethanplusai/<wbr>designtaste</a></td>
+  <td class="desc">策展过的网站设计灵感库，附一个免鉴权的 MCP server，agent 写界面前能先看真东西。</td>
+  <td class="cat"><a class="chip" href="../c/plugin.html">插件 &amp; MCP</a></td>
+  <td class="num">163</td>
+</tr><tr>
+  <td class="idx">05</td>
+  <td class="name"><a href="https://github.com/bmz404/ReelCue">bmz404/<wbr>ReelCue</a></td>
+  <td class="desc">按参考片给视频打分、配同步音效，剪出来不像随手贴了段音乐。</td>
+  <td class="cat"><a class="chip" href="../c/skill.html">Skill 技能包</a></td>
+  <td class="num">160</td>
+</tr><tr>
+  <td class="idx">06</td>
+  <td class="name"><a href="https://github.com/willdphan/willphan-skills">willdphan/<wbr>willphan-skills</a></td>
+  <td class="desc">做界面和展示界面的 agent skills 合集，偏「先做出来给人看」而不是先写规格。</td>
+  <td class="cat"><a class="chip" href="../c/skill.html">Skill 技能包</a></td>
+  <td class="num">163</td>
+</tr></tbody></table><p class="note">今天准点跑起来了。池子里 AI 相关候选 111 条，刷星的换皮套件比前两天少了，速览挑出 6 条能看的。</p></section></div>
+<footer><div class="wrap">数据来自 GitHub Search API。刷星农场按模板文案、owner 名规律、体积/星数比过滤，
+按 star 排序前 100 的当日新仓里约八成是这类。判断只代表作者观点，项目信息以仓库为准。</div></footer>
+</body>
+</html>
